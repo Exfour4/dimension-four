@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useSearchParams } from 'react-router-dom'
+import { assetUrl } from '../assetUrl'
 import ArtworkViewer from '../components/ArtworkViewer'
 import { artworks, demoArtworks, type Artwork, type GalleryCategory } from '../data/artworks'
 import '../gallery.css'
@@ -48,7 +49,7 @@ function ArtworkImage({ artwork, variant }: { artwork: Artwork; variant: ImageVa
 
   return <div className={`${className} gallery-image--loaded${loaded ? ' is-ready' : ' is-pending'}`} style={variant === 'preview' ? undefined : { aspectRatio: artwork.displayRatio }}>
     {!loaded && <span className="gallery-image-loading" role="status">图像载入中</span>}
-    <img src={image} alt={artwork.title} loading={variant === 'card' ? 'lazy' : 'eager'} decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
+    <img src={assetUrl(image)} alt={artwork.title} loading={variant === 'card' ? 'lazy' : 'eager'} decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
   </div>
 }
 

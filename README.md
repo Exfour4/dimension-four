@@ -52,6 +52,14 @@ npm run preview
 
 ## 静态部署
 
+### GitHub Pages
+
+在 GitHub 仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**。首次配置后，可到 **Actions** 手动运行 **Deploy to GitHub Pages**。之后推送到 `main` 会自动构建和发布。
+
+工作流根据 Pages 地址设置公共路径，并为项目详情和日志生成独立的入口文件，确保分享链接可以直接打开或刷新。新增项目和文章只需更新数据，部署时会自动生成对应的入口。
+
+### 其他静态服务器
+
 运行 `npm run build`，将 `dist/` 内的文件发布到静态网站根目录。React Router 使用浏览器历史路由，需要将前端页面路径回退到 `index.html`。部署后直接打开并刷新 `/gallery`、`/projects/dimension-four` 和 `/journal/static-site-launch`，确认页面与图片均能加载。
 
 源码、锁文件和展示素材纳入 Git。依赖目录 `node_modules/`、构建目录 `dist/` 和 TypeScript 构建缓存由本地生成。

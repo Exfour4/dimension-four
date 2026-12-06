@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { assetUrl } from './assetUrl'
 import GeometricBurst, { type BurstKind, type GeometricBurstHandle } from './components/GeometricBurst'
 import { selectedWorks } from './data/works'
 import GalleryPage from './pages/GalleryPage'
@@ -62,7 +63,7 @@ function SiteHeader({ displayedPath }: { displayedPath: string }) {
 function CharacterVisual() {
   const [failed, setFailed] = useState(false)
   return <div className="character-visual">
-    {!failed && <img src="/assets/hero/character.png" alt="EXFOUR original white-haired character in black and white clothing with blue accents" onError={() => setFailed(true)} />}
+    {!failed && <img src={assetUrl('/assets/hero/character.png')} alt="EXFOUR original white-haired character in black and white clothing with blue accents" onError={() => setFailed(true)} />}
     {failed && <div className="character-placeholder" role="img" aria-label="Reserved space for EXFOUR's original character illustration">
       <svg viewBox="0 0 470 630" aria-hidden="true" focusable="false">
         <path className="silhouette-fill" d="M91 54h234l58 60v422l-63 55H91l-32-49V101Z" />
@@ -439,6 +440,10 @@ export default function App() {
     if (!href) return
     const destination = new URL(href, window.location.href)
     if (destination.origin !== window.location.origin) return
+    const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
+    if (destination.pathname !== basePath && !destination.pathname.startsWith(`${basePath}/`)) return
+
+    const routePath = destination.pathname.slice(basePath.length) || '/'
     if (!reduceMotion && phaseRef.current !== 'idle') {
       event.preventDefault()
       event.stopPropagation()
@@ -448,7 +453,7 @@ export default function App() {
       if (destination.hash) return
       event.preventDefault()
       event.stopPropagation()
-      if (window.location.hash) navigate(destination.pathname + destination.search, { replace: true })
+      if (window.location.hash) navigate(routePath + destination.search, { replace: true })
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
       return
     }
@@ -456,7 +461,7 @@ export default function App() {
 
     event.preventDefault()
     event.stopPropagation()
-    pendingPath.current = destination.pathname + destination.search + destination.hash
+    pendingPath.current = routePath + destination.search + destination.hash
     changePhase('covering')
   }
 

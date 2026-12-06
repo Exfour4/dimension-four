@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
+import { assetUrl } from '../assetUrl'
 import type { Artwork } from '../data/artworks'
 
 type ArtworkViewerProps = {
@@ -35,7 +36,7 @@ function ViewerImage({ artwork, onReady }: { artwork: Artwork; onReady: () => vo
 
   return <>
     {status === 'loading' && <div className="gallery-viewer-loading" role="status">正在加载作品图像…</div>}
-    <img className={`gallery-viewer-image${longImage ? ' is-long' : ''}${status === 'ready' ? ' is-ready' : ''}`} src={source} alt={artwork.title} decoding="async" onLoad={(event) => {
+    <img className={`gallery-viewer-image${longImage ? ' is-long' : ''}${status === 'ready' ? ' is-ready' : ''}`} src={assetUrl(source)} alt={artwork.title} decoding="async" onLoad={(event) => {
       setLongImage(event.currentTarget.naturalHeight > event.currentTarget.naturalWidth * 1.8)
       setStatus('ready')
       onReady()
@@ -89,7 +90,7 @@ export default function ArtworkViewer({ items, initialIndex, returnFocusTo, onCl
     if (!next || next === artwork.fullImage) return
     const preload = new Image()
     preload.decoding = 'async'
-    preload.src = next
+    preload.src = assetUrl(next)
   }, [artwork, index, items, readyId])
 
   useEffect(() => {

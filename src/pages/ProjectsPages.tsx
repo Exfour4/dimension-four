@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { assetUrl } from '../assetUrl'
 import { getProjectBySlug, projectCategories, projects, type Project, type ProjectCategory, type ProjectImage, type ProjectStatus } from '../data/projects'
 import '../projects.css'
 
@@ -22,7 +23,7 @@ function ProjectMedia({ image, title, number, compact = false }: { image: Projec
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const failed = image?.src === failedSrc
   return <div className={`projects-media${compact ? ' projects-media--compact' : ''}`} style={image?.ratio ? { aspectRatio: image.ratio } : undefined}>
-    {image && !failed ? <img src={image.src} alt={image.alt} loading={compact ? 'lazy' : 'eager'} decoding="async" onError={() => setFailedSrc(image.src)} />
+    {image && !failed ? <img src={assetUrl(image.src)} alt={image.alt} loading={compact ? 'lazy' : 'eager'} decoding="async" onError={() => setFailedSrc(image.src)} />
       : <div className="projects-media-placeholder" role="img" aria-label={`${title}：${image ? '项目图片加载失败' : '项目图片待补充'}`}>
         <span className="projects-media-cross" aria-hidden="true">+</span>
         <span className="projects-media-number" aria-hidden="true">{number}</span>

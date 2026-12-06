@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { assetUrl } from '../assetUrl'
 import { aboutContacts, aboutDirections, aboutExperiences, aboutSkillGroups } from '../data/about'
 import '../about.css'
 
@@ -16,7 +17,7 @@ function CharacterArtwork() {
 
   return <figure className="about-character">
     <div className="about-character-frame">
-      {!failed && <img src="/assets/hero/character.png" alt="Exfour 的原创角色立绘" loading="eager" decoding="async" onError={() => setFailed(true)} />}
+      {!failed && <img src={assetUrl('/assets/hero/character.png')} alt="Exfour 的原创角色立绘" loading="eager" decoding="async" onError={() => setFailed(true)} />}
       {failed && <div className="about-character-pending" role="img" aria-label="原创角色立绘素材待接入">
         <span className="about-character-plus" aria-hidden="true">+</span>
         <div><span>CHARACTER ARTWORK</span><strong>原创角色素材<br />待接入</strong><small>/assets/hero/character.png</small></div>
